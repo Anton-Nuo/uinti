@@ -6,16 +6,20 @@
   <meta name="color-scheme" content="light dark">
   <title>Ennätykset – Uintiajat</title>
   <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add('js-nav');if(innerWidth<=800)document.documentElement.classList.add('kompakti')</script>
 </head>
 <body>
   <header class="site-header">
-    <div><h1>Uintiajat</h1><p>Uintitulokset ja ennätykset yhdessä paikassa</p></div>
-    <nav aria-label="Päävalikko">
-      <a href="index.html">Tulokset</a>
-      <a href="lisaa.html">Lisää aika</a>
-      <a href="ennatykset.html" aria-current="page">Ennätykset</a>
-    </nav>
-    <button type="button" id="db-yhteys" class="db-btn">Yhdistä db.json</button>
+    <div class="brand"><h1>Uintiajat</h1><p>Uintitulokset ja ennätykset yhdessä paikassa</p></div>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-paneeli" aria-label="Avaa valikko"><span class="bars" aria-hidden="true"></span></button>
+    <div class="nav-panel" id="nav-paneeli">
+      <nav aria-label="Päävalikko">
+        <a href="index.html">Tulokset</a>
+        <a href="lisaa.html">Lisää aika</a>
+        <a href="ennatykset.html" aria-current="page">Ennätykset</a>
+      </nav>
+      <button type="button" id="db-yhteys" class="db-btn">Yhdistä db.json</button>
+    </div>
   </header>
   <main>
     <section aria-labelledby="ranking-otsikko">
@@ -26,7 +30,7 @@
 <option>Selkäuinti</option>
 <option>Rintauinti</option>
 <option>Perhosuinti</option>
-<option>Yhdistetty</option></select></div>
+<option>Sekauinti</option></select></div>
         <div class="field"><label for="ranking-matka">Matka</label><select id="ranking-matka"><option>50</option>
 <option>100</option>
 <option>200</option>
@@ -49,6 +53,7 @@
   </main>
   <footer><p>Uintiajat · tiedot tallennetaan JSON-tiedostoon (db.json)</p></footer>
   <div id="ilmoitus" popover="manual" role="status"></div>
+  <script type="module" src="js/nav.js"></script>
   <script type="module" src="js/records.js"></script>
 </body>
 </html>

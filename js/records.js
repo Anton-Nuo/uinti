@@ -1,40 +1,60 @@
-import { getResults, formatTime, showMessage, el } from './api.js';
+import { alustaDb, lueKaikki, muotoileAika, muotoilePvm, yhdistaMatkarajoitus } from './db.js';
 
-const listEl = document.querySelector('#ranking');
-const selects = ['laji', 'matka', 'allas'].map((name) => document.querySelector(`#ranking-${name}`));
-let results = [];
+const $ = (id) => document.getElementById(id);
+let ajat = [];
 
-// Jokaisen uimarin paras aika valitussa lajissa
-function personalBests() {
-  const [laji, matka, allas] = selects.map((s) => s.value);
-  const bests = results
-    .filter((r) => r.laji === laji && r.matka === Number(matka) && r.allas === Number(allas))
-    .reduce((map, r) => {
-      const key = `${r.uimari.toLowerCase()}-${r.syntymavuosi}`;
-      if (!map.has(key) || r.aika < map.get(key).aika) map.set(key, r);
-      return map;
-    }, new Map());
-  return [...bests.values()].sort((a, b) => a.aika - b.aika);
-}
+function piirra() {
+  const laji = $('ranking-laji').value;
+  const matka = $('ranking-matka').value;
+  const allas = $('ranking-allas').value;
 
-function render() {
-  const items = personalBests().map((r, index) => el('li', {},
-    el('span', { className: 'sija' }, `${index + 1}.`),
-    el('span', {}, el('strong', {}, r.uimari), el('br'), el('span', { className: 'meta' }, `${r.seura} · ${new Date(r.pvm).toLocaleDateString('fi-FI')}`)),
-    el('span', { className: 'time' }, formatTime(r.aika)),
-  ));
-  listEl.replaceChildren(...(items.length ? items : [el('li', {}, 'Tällä valinnalla ei ole vielä aikoja.')]));
-}
+  // Jokaisen uimarin paras aika valitussa lajissa, matkalla ja altaassa
+  const parhaat = new Map();
+  for (const a of ajat) {
+    if (a.laji !== laji || String(a.matka) !== matka || String(a.allas) !== allas) continue;
+    const avain = `${a.uimari.toLowerCase()}|${a.syntymavuosi}`;
+    const nykyinen = parhaat.get(avain);
+    if (!nykyinen || a.aika < nykyinen.aika) parhaat.set(avain, a);
+  }
+  const lista = [...parhaat.values()].sort((a, b) => a.aika - b.aika);
 
-async function load() {
-  try {
-    results = await getResults();
-    render();
-  } catch (error) {
-    listEl.replaceChildren(el('li', {}, 'Ennätysten haku epäonnistui.'));
-    showMessage(error.message, true);
+  const ol = $('ranking');
+  ol.replaceChildren();
+  if (lista.length === 0) {
+    const li = document.createElement('li');
+    li.textContent = 'Ei aikoja valituilla rajauksilla.';
+    ol.append(li);
+    return;
+  }
+  for (const a of lista) {
+    const li = document.createElement('li');
+    const nimi = document.createElement('span');
+    nimi.className = 'nimi';
+    nimi.textContent = a.uimari;
+    const tiedot = document.createElement('span');
+    tiedot.className = 'meta';
+    tiedot.textContent = `${a.seura}, ${a.kilpailu}, ${muotoilePvm(a.pvm)}`;
+    const aika = document.createElement('strong');
+    aika.className = 'aika';
+    aika.textContent = muotoileAika(a.aika);
+    li.append(nimi, tiedot, aika);
+    ol.append(li);
   }
 }
 
-selects.forEach((s) => s.addEventListener('change', render));
-load();
+async function lataa() {
+  try {
+    ajat = await lueKaikki();
+    piirra();
+  } catch (e) {
+    console.error(e);
+    $('ranking').innerHTML = '<li>Tietojen lataus epäonnistui. Avaa sivu Live Serverillä.</li>';
+  }
+}
+
+yhdistaMatkarajoitus($('ranking-laji'), $('ranking-matka'));
+for (const id of ['ranking-laji', 'ranking-matka', 'ranking-allas']) {
+  $(id).addEventListener('change', piirra);
+}
+alustaDb(lataa);
+lataa();

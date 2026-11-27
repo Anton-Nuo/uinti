@@ -1,79 +1,165 @@
 :root {
   color-scheme: light dark;
-  --bg: light-dark(#eef3f8, #0f1722);
-  --surface: light-dark(#ffffff, #18222f);
-  --text: light-dark(#14202e, #e6edf6);
-  --muted: light-dark(#44556b, #a3b3c7);
-  --brand: light-dark(#0b4f8a, #0a2f52);
-  --on-brand: #ffffff;
-  --accent: light-dark(#0a4d8b, #3a79bc);
-  --on-accent: light-dark(#ffffff, #07131f);
-  --border: light-dark(#c4d0de, #34445a);
-  --danger: light-dark(#b42318, #ff8f85);
-  --ok: light-dark(#1d70a8, #668fdc);
-  --radius: .6rem;
+  --pohja: light-dark(#f3f7f8, #0d1b21);
+  --pinta: light-dark(#ffffff, #14262e);
+  --reuna: light-dark(#cbdadd, #28434d);
+  --teksti: light-dark(#13262d, #e4eef0);
+  --himmea: light-dark(#4f6770, #98b0b8);
+  --korostus: light-dark(#0b6e8a, #4cc3e0);
+  --korostus-teksti: light-dark(#ffffff, #072029);
+  --vaara: light-dark(#b3261e, #ff8a80);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
 }
 * { box-sizing: border-box; }
-body { margin: 0; font: 1rem/1.5 system-ui, sans-serif; background: var(--bg); color: var(--text); }
-h1, h2, h3 { line-height: 1.2; }
-a { color: var(--accent); }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+body {
+  margin: 0;
+  background: var(--pohja);
+  color: var(--teksti);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+h1, h2, h3 { line-height: 1.2; margin: 0 0 .5rem; }
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.3rem; }
+h3 { font-size: 1.05rem; }
 
-.site-header { display: flex; flex-direction: column; gap: .5rem; padding: 1.5rem 1rem; min-height: 9rem; justify-content: flex-end; background: linear-gradient(rgb(0 20 45 / .5), rgb(0 20 45 / .75)), url('../images/allas-kuva.jpg') center / cover no-repeat var(--brand); color: var(--on-brand); text-shadow: 0 1px 3px rgb(0 0 0 / .6); }
-.site-header h1 { margin: 0; font-size: 1.5rem; }
-.site-header p { margin: 0; opacity: .85; font-size: .9rem; }
-nav { display: flex; flex-wrap: wrap; gap: .5rem; }
-nav a { padding: .45rem .9rem; border-radius: 999px; text-decoration: none; color: var(--on-brand); border: 1px solid rgb(255 255 255 / .6); background: rgb(0 20 45 / .5); text-shadow: none; }
-nav a[aria-current="page"] { background: var(--on-brand); color: #0b4f8a; font-weight: 700; }
+.site-header {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem;
+  padding: clamp(1.5rem, 5vw, 3rem) clamp(1rem, 4vw, 2rem);
+  min-height: 10rem;
+  color: #fff;
+  background:
+    linear-gradient(90deg, rgb(5 25 35 / .85), rgb(5 25 35 / .35)),
+    url("../img/allas-kuva.jpg") center 60% / cover no-repeat;
+  border-bottom: 3px solid var(--korostus);
+}
+.site-header h1 { text-shadow: 0 1px 4px rgb(0 0 0 / .5); }
+.site-header p { margin: 0; color: rgb(255 255 255 / .85); font-size: .9rem; }
+.site-header nav { display: flex; gap: .25rem; flex: 1; flex-wrap: wrap; }
+.site-header nav a {
+  padding: .45rem .8rem; border-radius: .5rem; color: #fff; text-decoration: none;
+}
+.site-header nav a:hover { background: rgb(255 255 255 / .2); }
+.site-header nav a[aria-current="page"] { background: var(--korostus); color: var(--korostus-teksti); }
+.site-header .db-btn { background: rgb(5 25 35 / .55); color: #fff; border-color: rgb(255 255 255 / .6); }
+.site-header .db-btn.yhdistetty { border-color: #4cc3e0; color: #7fdcf1; }
+.site-header :focus-visible { outline-color: #fff; }
 
-main { max-width: 64rem; margin: 0 auto; padding: 1rem; }
-footer { text-align: center; color: var(--muted); padding: 2rem 1rem; }
+main { flex: 1; width: min(1100px, 100%); margin: 0 auto; padding: 1.5rem clamp(1rem, 4vw, 2rem); }
+section + section { margin-top: 2.5rem; }
+footer { padding: 1rem; text-align: center; color: var(--himmea); font-size: .85rem; }
 
-.toolbar { display: flex; flex-wrap: wrap; gap: .75rem; margin-block: 1rem; }
-.field { display: flex; flex-direction: column; gap: .25rem; flex: 1 1 10rem; }
-.field label { font-weight: 600; }
-input, select, textarea, button { font: inherit; }
-input, select, textarea { padding: .55rem .7rem; border: 1px solid var(--border); border-radius: .5rem; background: var(--surface); color: var(--text); width: 100%; }
-input:user-invalid { border-color: var(--danger); background: color-mix(in srgb, var(--danger) 8%, var(--surface)); }
-input:user-valid { border-color: var(--ok); }
-.hint { color: var(--muted); font-size: .85rem; }
+:focus-visible { outline: 3px solid var(--korostus); outline-offset: 2px; }
 
-.btn { padding: .55rem 1rem; border-radius: .5rem; border: 1px solid var(--accent); background: var(--accent); color: var(--on-accent); cursor: pointer; font-weight: 600; }
-.btn.secondary { background: transparent; color: var(--accent); }
-.btn.danger { background: var(--danger); border-color: var(--danger); color: var(--bg); }
-.actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+/* Lomakkeet */
+.toolbar { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1rem 0 1.5rem; }
+.field { display: flex; flex-direction: column; gap: .25rem; min-width: 10rem; }
+label { font-size: .9rem; font-weight: 600; }
+input, select {
+  font: inherit; padding: .5rem .65rem; color: var(--teksti);
+  background: var(--pinta); border: 1px solid var(--reuna); border-radius: .5rem;
+}
+input:invalid:not(:placeholder-shown) { border-color: var(--vaara); }
+.hint { font-size: .8rem; color: var(--himmea); }
 
-.grid { display: grid; gap: 1rem; grid-template-columns: 1fr; }
-.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; }
-.card h3 { margin: 0; }
-.card p { margin: .2rem 0; }
-.meta { color: var(--muted); font-size: .9rem; }
-.time { font-size: 1.8rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--accent); }
-.tag { display: inline-block; padding: .1rem .6rem; border-radius: 999px; border: 1px solid var(--border); font-size: .85rem; }
+.btn, .db-btn {
+  font: inherit; font-weight: 600; cursor: pointer;
+  padding: .5rem 1rem; border-radius: .5rem; border: 1px solid transparent;
+  background: var(--korostus); color: var(--korostus-teksti);
+}
+.btn.secondary { background: transparent; color: var(--teksti); border-color: var(--reuna); }
+.btn.danger { background: transparent; color: var(--vaara); border-color: var(--vaara); }
+.btn:hover, .db-btn:hover { filter: brightness(1.1); }
+.db-btn { background: transparent; color: var(--teksti); border-color: var(--reuna); }
+.db-btn.yhdistetty { border-color: var(--korostus); color: var(--korostus); }
+.db-btn:disabled { opacity: .6; cursor: not-allowed; }
+.actions { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .75rem; }
 
-.form-card { max-width: 40rem; display: grid; gap: 1rem; }
-dialog { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); width: min(34rem, calc(100% - 2rem)); max-height: 92dvh; padding: 1.25rem; }
-dialog::backdrop { background: rgb(0 0 0 / .55); }
-dialog form { display: grid; gap: .8rem; }
+/* Kortit */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1rem; }
+.card {
+  background: var(--pinta); border: 1px solid var(--reuna); border-radius: .75rem;
+  padding: 1rem; display: flex; flex-direction: column; gap: .15rem;
+}
+.card .aika { font-size: 2rem; font-weight: 700; color: var(--korostus); margin: .25rem 0; font-variant-numeric: tabular-nums; }
+.card .laji { font-weight: 600; margin: 0; }
+.card .meta { margin: 0; color: var(--himmea); font-size: .9rem; }
+.card .actions { margin-top: auto; padding-top: .75rem; }
+.form-card { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; max-width: 50rem; }
+.form-card .actions { grid-column: 1 / -1; }
 
-#ilmoitus { margin: 0 auto 1rem; inset: auto 0 0 0; width: fit-content; max-width: calc(100% - 2rem); padding: .8rem 1.2rem; border-radius: .5rem; border: 2px solid var(--ok); background: var(--surface); color: var(--text); }
-#ilmoitus.virhe { border-color: var(--danger); }
+/* Ranking */
+.ranking { list-style: none; counter-reset: sija; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.ranking li {
+  counter-increment: sija; display: grid; grid-template-columns: 2.5rem 1fr auto; gap: 0 .75rem; align-items: center;
+  background: var(--pinta); border: 1px solid var(--reuna); border-radius: .5rem; padding: .6rem .9rem;
+}
+.ranking li::before { content: counter(sija); grid-row: span 2; font-size: 1.4rem; font-weight: 700; color: var(--korostus); text-align: center; }
+.ranking .nimi { font-weight: 600; }
+.ranking .meta { grid-column: 2; color: var(--himmea); font-size: .85rem; }
+.ranking .aika { grid-column: 3; grid-row: 1 / span 2; font-size: 1.3rem; font-variant-numeric: tabular-nums; }
 
-.ranking { list-style: none; padding: 0; display: grid; gap: .5rem; }
-.ranking li { display: grid; grid-template-columns: 2rem 1fr auto; gap: .5rem; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: .6rem .8rem; }
-.ranking .sija { font-weight: 700; color: var(--muted); }
-.ranking .time { font-size: 1.2rem; }
-details { background: var(--surface); border: 1px solid var(--border); border-radius: .5rem; padding: .6rem 1rem; margin-bottom: .75rem; }
+details { background: var(--pinta); border: 1px solid var(--reuna); border-radius: .5rem; padding: .6rem .9rem; margin-bottom: .5rem; }
 summary { cursor: pointer; font-weight: 600; }
 
-@media (min-width: 40rem) {
-  .site-header { flex-direction: row; justify-content: space-between; align-items: center; }
-  .grid { grid-template-columns: repeat(2, 1fr); }
+/* Dialogit ja ilmoitus */
+dialog {
+  color: var(--teksti); background: var(--pinta);
+  border: 1px solid var(--reuna); border-radius: .75rem; padding: 1.25rem;
+  width: min(28rem, calc(100% - 2rem));
 }
-@media (min-width: 64rem) { .grid { grid-template-columns: repeat(3, 1fr); } }
+dialog::backdrop { background: rgb(0 0 0 / .5); }
+dialog form { display: grid; gap: .75rem; }
+#ilmoitus {
+  margin: 0; inset: auto auto 1.5rem 50%; transform: translateX(-50%);
+  background: var(--teksti); color: var(--pohja);
+  border: 0; border-radius: .5rem; padding: .7rem 1.1rem; max-width: calc(100% - 2rem);
+}
 
-.db-btn { text-shadow: none; padding: .45rem .9rem; border-radius: 999px; border: 1px solid rgb(255 255 255 / .7); background: rgb(0 20 45 / .5); color: var(--on-brand); cursor: pointer; font: inherit; }
-.db-btn.connected { background: var(--ok); border-color: var(--ok); color: #06210f; font-weight: 700; }
+/* Navigointi: napit rivissä, kun ne mahtuvat; muuten hampurilaisvalikko.
+   Luokan .kompakti asettaa js/nav.js mittaamalla, mahtuvatko napit yhdelle riville. */
+.brand { flex: 1 1 auto; }
+.nav-panel { display: contents; }
+.nav-toggle { display: none; }
+.site-header nav a { white-space: nowrap; }
+.site-header .db-btn { white-space: nowrap; flex: none; }
 
-/* Tyhjän tilan ja latausviestin rivit ilman sijaa näytetään koko leveydellä */
-.ranking li:not(:has(.sija)) { display: block; }
+/* Rivinäkymä: mikään ei rivity allekkain, ylimääräinen tila kuluu otsikkotekstistä */
+.js-nav:not(.kompakti) .site-header { flex-wrap: nowrap; }
+.js-nav:not(.kompakti) .brand { flex: 1 1 14rem; min-width: 14rem; }
+.js-nav:not(.kompakti) .site-header nav { flex: 1 0 auto; flex-wrap: nowrap; }
+
+/* Valikkonäkymä */
+.js-nav.kompakti .nav-toggle {
+  display: inline-flex; width: 2.75rem; height: 2.75rem; padding: 0; cursor: pointer;
+  align-items: center; justify-content: center;
+  color: #fff; background: rgb(5 25 35 / .55);
+  border: 1px solid rgb(255 255 255 / .6); border-radius: .5rem;
+}
+.nav-toggle .bars,
+.nav-toggle .bars::before,
+.nav-toggle .bars::after {
+  display: block; width: 1.4rem; height: 2px; border-radius: 2px;
+  background: currentColor; transition: transform .2s, background-color .2s;
+}
+.nav-toggle .bars { position: relative; }
+.nav-toggle .bars::before,
+.nav-toggle .bars::after { content: ""; position: absolute; left: 0; }
+.nav-toggle .bars::before { top: -7px; }
+.nav-toggle .bars::after { top: 7px; }
+.nav-toggle[aria-expanded="true"] .bars { background: transparent; }
+.nav-toggle[aria-expanded="true"] .bars::before { transform: translateY(7px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] .bars::after { transform: translateY(-7px) rotate(-45deg); }
+
+.js-nav.kompakti .site-header { min-height: 0; gap: .75rem; }
+.js-nav.kompakti .nav-panel { display: flex; flex-direction: column; flex-basis: 100%; gap: .75rem; }
+.js-nav.kompakti .nav-panel:not(.auki) { display: none; }
+.js-nav.kompakti .site-header nav { flex: none; flex-direction: column; gap: .35rem; }
+.js-nav.kompakti .site-header nav a { padding: .7rem .9rem; background: rgb(5 25 35 / .55); }
+.js-nav.kompakti .site-header .db-btn { width: 100%; padding: .7rem 1rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-toggle .bars, .nav-toggle .bars::before, .nav-toggle .bars::after { transition: none; }
+}

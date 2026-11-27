@@ -155,6 +155,30 @@
       "matka": 200,
       "allas": 50,
       "aika": 12159
+    },
+    {
+      "id": 14,
+      "uimari": "Anton Nuottajärvi",
+      "syntymavuosi": 2000,
+      "seura": "Cetus",
+      "kilpailu": "Grand Prix",
+      "pvm": "2026-11-24",
+      "laji": "Sekauinti",
+      "matka": 200,
+      "allas": 25,
+      "aika": 12091
+    },
+    {
+      "id": 15,
+      "uimari": "Anton Nuottajärvi",
+      "syntymavuosi": 2000,
+      "seura": "Cetus",
+      "kilpailu": "Grand Prix",
+      "pvm": "2026-11-24",
+      "laji": "Sekauinti",
+      "matka": 400,
+      "allas": 25,
+      "aika": 26549
     }
   ]
 }

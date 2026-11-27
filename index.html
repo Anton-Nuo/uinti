@@ -6,16 +6,20 @@
   <meta name="color-scheme" content="light dark">
   <title>Tulokset – Uintiajat</title>
   <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add('js-nav');if(innerWidth<=800)document.documentElement.classList.add('kompakti')</script>
 </head>
 <body>
   <header class="site-header">
-    <div><h1>Uintiajat</h1><p>Uintitulokset ja ennätykset yhdessä paikassa</p></div>
-    <nav aria-label="Päävalikko">
-      <a href="index.html" aria-current="page">Tulokset</a>
-      <a href="lisaa.html">Lisää aika</a>
-      <a href="ennatykset.html">Ennätykset</a>
-    </nav>
-    <button type="button" id="db-yhteys" class="db-btn">Yhdistä db.json</button>
+    <div class="brand"><h1>Uintiajat</h1><p>Uintitulokset ja ennätykset yhdessä paikassa</p></div>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-paneeli" aria-label="Avaa valikko"><span class="bars" aria-hidden="true"></span></button>
+    <div class="nav-panel" id="nav-paneeli">
+      <nav aria-label="Päävalikko">
+        <a href="index.html" aria-current="page">Tulokset</a>
+        <a href="lisaa.html">Lisää aika</a>
+        <a href="ennatykset.html">Ennätykset</a>
+      </nav>
+      <button type="button" id="db-yhteys" class="db-btn">Yhdistä db.json</button>
+    </div>
   </header>
   <main>
     <section aria-labelledby="tulokset-otsikko">
@@ -27,7 +31,7 @@
 <option>Selkäuinti</option>
 <option>Rintauinti</option>
 <option>Perhosuinti</option>
-<option>Yhdistetty</option></select></div>
+<option>Sekauinti</option></select></div>
 <div class="field"><label for="suodata-matka">Matka</label><select id="suodata-matka"><option value="">Kaikki</option><option>50</option>
 <option>100</option>
 <option>200</option>
@@ -67,7 +71,7 @@
 <option>Selkäuinti</option>
 <option>Rintauinti</option>
 <option>Perhosuinti</option>
-<option>Yhdistetty</option></select></div>
+<option>Sekauinti</option></select></div>
 <div class="field"><label for="muok-matka">Matka (m)</label>
   <select id="muok-matka" name="matka" required><option>50</option>
 <option>100</option>
@@ -98,6 +102,7 @@
   </dialog>
   <footer><p>Uintiajat · tiedot tallennetaan JSON-tiedostoon (db.json)</p></footer>
   <div id="ilmoitus" popover="manual" role="status"></div>
+  <script type="module" src="js/nav.js"></script>
   <script type="module" src="js/list.js"></script>
 </body>
 </html>
