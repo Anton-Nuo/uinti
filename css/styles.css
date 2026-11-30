@@ -27,8 +27,9 @@ h3 { font-size: 1.05rem; }
 
 .site-header {
   display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem;
-  padding: clamp(1.5rem, 5vw, 3rem) clamp(1rem, 4vw, 2rem);
-  min-height: 10rem;
+  height: 10rem; min-height: 10rem; flex-shrink: 0;
+  padding: 1rem clamp(1rem, 4vw, 2rem);
+  position: relative;
   color: #fff;
   background:
     linear-gradient(90deg, rgb(5 25 35 / .85), rgb(5 25 35 / .35)),
@@ -153,8 +154,12 @@ dialog form { display: grid; gap: .75rem; }
 .nav-toggle[aria-expanded="true"] .bars::before { transform: translateY(7px) rotate(45deg); }
 .nav-toggle[aria-expanded="true"] .bars::after { transform: translateY(-7px) rotate(-45deg); }
 
-.js-nav.kompakti .site-header { min-height: 0; gap: .75rem; }
-.js-nav.kompakti .nav-panel { display: flex; flex-direction: column; flex-basis: 100%; gap: .75rem; }
+.js-nav.kompakti .site-header { gap: .75rem; }
+.js-nav.kompakti .nav-panel {
+  position: absolute; top: 100%; left: 0; right: 0; z-index: 1;
+  display: flex; flex-direction: column; gap: .75rem; padding: 1rem;
+  background: rgb(5 25 35 / .95);
+}
 .js-nav.kompakti .nav-panel:not(.auki) { display: none; }
 .js-nav.kompakti .site-header nav { flex: none; flex-direction: column; gap: .35rem; }
 .js-nav.kompakti .site-header nav a { padding: .7rem .9rem; background: rgb(5 25 35 / .55); }
