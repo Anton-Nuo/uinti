@@ -32,7 +32,7 @@ h3 { font-size: 1.05rem; }
   color: #fff;
   background:
     linear-gradient(90deg, rgb(5 25 35 / .85), rgb(5 25 35 / .35)),
-    url("../img/allas-kuva.jpg") center 60% / cover no-repeat;
+    url("../img/allas-kuva.jpg") center 60% / auto 10rem no-repeat;
   border-bottom: 3px solid var(--korostus);
 }
 .site-header h1 { text-shadow: 0 1px 4px rgb(0 0 0 / .5); }
